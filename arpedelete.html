@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arpe 계정 삭제 요청</title>
+  <style>
+    body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 30px; line-height: 1.6; }
+    h1 { font-size: 26px; margin-bottom: 10px; }
+    .box { background: #f6f6f6; padding: 16px; border-radius: 8px; margin: 18px 0; }
+    label { display: block; margin-top: 10px; font-weight: 600; }
+    input, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 4px;
+      box-sizing: border-box;
+      font-family: inherit;
+      font-size: 14px;
+    }
+    button {
+      display: inline-block;
+      padding: 12px 20px;
+      background: #2494fc;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      margin-top: 14px;
+      cursor: pointer;
+    }
+  </style>
+  <script>
+    function sendDeleteMail(event) {
+      event.preventDefault();
+
+      const email = document.getElementById('userEmail').value.trim();
+      const detail = document.getElementById('detail').value.trim();
+
+      const subject = encodeURIComponent('Arpe 계정 삭제 요청');
+      let body = '로그인에 사용한 이메일: ' + (email || '(미작성)') + '%0A%0A';
+      body += '계정 및 데이터 삭제를 요청합니다.%0A%0A';
+      if (detail) {
+        body += '추가 요청 사항:%0A' + encodeURIComponent(detail);
+      }
+
+      const mailtoLink = 'mailto:flatmusic2024@gmail.com?subject=' + subject + '&body=' + body;
+      window.location.href = mailtoLink;
+    }
+  </script>
+</head>
+<body>
+
+<h1>Arpe 계정 및 데이터 삭제 요청</h1>
+<p>본 페이지는 Google Play 요구사항에 따라 제공되는 Arpe 앱의 공식 계정 삭제 요청 페이지입니다.</p>
+
+<h2>1. 계정 삭제 요청 방법</h2>
+<div class="box">
+  <p>아래 양식을 작성한 후 <strong>“계정 삭제 요청 메일 보내기”</strong> 버튼을 누르면, 메일 앱이 열리며 내용을 확인 후 전송하실 수 있습니다.</p>
+
+  <form onsubmit="sendDeleteMail(event)">
+    <label for="userEmail">로그인에 사용한 이메일 주소</label>
+    <input id="userEmail" type="email" placeholder="example@gmail.com" />
+
+    <label for="detail">추가 요청 사항 (선택)</label>
+    <textarea id="detail" rows="4" placeholder="계정 삭제와 관련해 추가로 남기고 싶은 내용을 적어주세요."></textarea>
+
+    <button type="submit">📧 계정 삭제 요청 메일 보내기</button>
+  </form>
+</div>
+
+<h2>2. 삭제되는 데이터</h2>
+<ul>
+  <li>계정 이메일 및 기본 사용자 정보</li>
+  <li>연주 기록 및 분석 데이터</li>
+  <li>앱 내 활동 및 사용자 설정</li>
+</ul>
+
+<h2>3. 보관되는 데이터 및 기간</h2>
+<p>법적·보안 목적에 따라 아래 정보는 <strong>최대 3개월</strong> 보관될 수 있습니다.</p>
+<ul>
+  <li>서버 로그 기록</li>
+  <li>결제 관련 기록(필요 시 법령 기준 적용)</li>
+</ul>
+
+<h2>4. 처리 기간</h2>
+<p>삭제 요청 접수 후 <strong>7일 이내</strong> 처리되며, 완료 시 이메일로 안내드립니다.</p>
+
+</body>
+</html>
